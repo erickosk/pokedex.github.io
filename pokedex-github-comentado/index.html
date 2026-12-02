@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <!--
+     ============================================================
+     ARCHIVO: index.html  ->  la página principal
+
+     Esta página es casi puro 'esqueleto': el HTML trae muy poquito y JavaScript dibuja las tarjetas y el panel.
+     En la versión vieja este archivo medía 399 líneas porque tenía las 40 tarjetas escritas a mano; ahora mide 69.
+     ============================================================
+  -->
+  <meta charset="UTF-8">
+  <!-- viewport: hace que la página se vea bien en celular (ancho del dispositivo, sin zoom raro). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- theme-color: el color rojo (el mismo de la Pokédex) con el que el celular pinta la barra del navegador. -->
+  <meta name="theme-color" content="#ed1c24">
+  <!-- El manifest y el icono son los que permiten INSTALAR la Pokédex como app (PWA) en el celular o la compu. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <!--
+     Fuentes de Google: 'preconnect' abre la conexión con anticipación para que carguen más rápido.
+     Ahora son 3 tipografías: Nunito (textos), Press Start 2P (títulos de videojuego retro) y Orbitron (números).
+     La versión vieja usaba solo las dos primeras.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <!-- Enlace a la hoja de estilos. Ahora está en la carpeta css/ (antes estaba suelta en la raíz). -->
+  <link rel="stylesheet" href="css/styles.css">
+  <!--
+     Título de la pestaña y descripción para buscadores. Las líneas og: son para que se vea bonito al compartir el enlace
+     en redes sociales (Open Graph). La versión vieja solo decía 'Pokédex'.
+  -->
+  <title>Pokédex - 1025 Pokémon y 9 regiones</title>
+  <meta name="description" content="Pokédex con los 1025 Pokémon de las 9 generaciones: estadísticas, debilidades, evoluciones, movimientos, regiones, comparador y favoritos.">
+  <meta property="og:title" content="Pokédex">
+  <meta property="og:description" content="Los 1025 Pokémon, 18 tipos y las 9 regiones del mundo Pokémon.">
+  <meta property="og:type" content="website">
+</head>
+<!-- Empieza lo visible. Primero cargo los scripts que dibujan el ENCABEZADO (cabecera.js lo escribe aquí mismo). -->
+<body>
+
+  <!--
+     Los scripts van en un orden MUY importante, porque cada uno usa cosas de los anteriores:
+       datos.js (la lista de Pokémon) > regiones.js > idioma.js (textos, función t) > favoritos.js > iconos.js > cabecera.js
+     Si cambias el orden, el navegador te va a gritar que algo 'is not defined'.
+  -->
+  <script src="js/datos.js"></script>
+  <script src="js/regiones.js"></script>
+  <script src="js/idioma.js"></script>
+  <script src="js/favoritos.js"></script>
+  <script src="js/iconos.js"></script>
+  <script src="js/cabecera.js"></script>
+
+  <!-- El contenedor principal: tarjetas a la izquierda y el panel rojo a la derecha (los acomoda el CSS con flexbox). -->
+  <div class="contenedor">
+
+    <!--
+       Aquí se dibujan las tarjetas (¡las 1025!) desde index.js. Empieza vacío. aria-live='polite' le avisa a los lectores
+       de pantalla cuando el contenido cambia por un filtro.
+    -->
+    <section class="tarjetas" id="tarjetas" aria-live="polite"></section>
+
+    <!-- PANEL ROJO de la derecha. Antes solo tenía buscador y la cajita de tipo; ahora tiene también regiones y herramientas. -->
+    <aside class="panel">
+      <!--
+         Buscador. Los atributos data-i18n-ph y data-i18n marcan textos que idioma.js traduce solo.
+         autocomplete='off' evita que el navegador sugiera búsquedas anteriores encima.
+      -->
+      <input type="text" id="buscar" data-i18n-ph="buscar" placeholder="buscar" aria-label="Buscar Pokémon" autocomplete="off">
+      <!-- Pista del atajo de teclado (la tecla de diagonal) y el contador de resultados, que rellena index.js. -->
+      <p class="atajo" data-i18n="atajo">Pulsa <kbd>/</kbd> para buscar</p>
+      <p class="contador" id="contador"></p>
+
+      <!-- Caja azul 1: info del tipo elegido en la barra de arriba (con dos ejemplos). -->
+      <div class="tipos">
+        <h3 data-i18n="elemento">Elemento / Tipo</h3>
+        <div id="info-tipo">
+          <p data-i18n="elige_tipo">Elige un tipo en la barra de arriba.</p>
+        </div>
+      </div>
+
+      <!-- Caja azul 2: botones de las 9 regiones (NUEVO). -->
+      <div class="tipos regiones">
+        <h3 data-i18n="regiones">Regiones</h3>
+        <div class="lista-regiones" id="lista-regiones"></div>
+      </div>
+
+      <!-- Caja azul 3: herramientas (orden, segundo tipo, vista, favoritos, aleatorio, comparar, Pokémon del día) (NUEVO). -->
+      <div class="tipos herramientas">
+        <h3 data-i18n="herramientas">Herramientas</h3>
+        <div id="herramientas"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Mensaje de emergencia: solo lo ve quien tenga JavaScript desactivado. Sin JS no hay Pokédex. -->
+  <noscript><p style="text-align:center;padding:30px">Esta Pokédex necesita JavaScript para mostrar los Pokémon.</p></noscript>
+
+  <!--
+     Scripts finales (después del contenido): los efectos, la lógica de esta página y la música.
+     El orden aquí también importa: la música va al final porque necesita el botón y el audio que ya escribió la cabecera.
+  -->
+  <script src="js/efectos.js"></script>
+  <script src="js/index.js"></script>
+  <script src="js/musica.js"></script>
+
+</body>
+</html>

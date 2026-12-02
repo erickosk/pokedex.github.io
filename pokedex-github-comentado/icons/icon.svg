@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!--
+     Icono de la app (se ve al instalarla). Se dibuja con SVG, o sea, con código y no con una foto: pesa poquito y se ve nítido en cualquier tamaño.
+     Capa 1: fondo cuadrado rojo (el mismo rojo de la Pokédex).
+  -->
+  <rect width="512" height="512" fill="#ed1c24"/>
+  <!-- Capa 2: el círculo grande blanco con borde oscuro (el cuerpo de la Poké Ball). -->
+  <circle cx="256" cy="256" r="196" fill="#fff" stroke="#222" stroke-width="20"/>
+  <!-- Capa 3: la mitad de arriba en rojo (un semicírculo). -->
+  <path d="M60 256a196 196 0 0 1 392 0z" fill="#ed1c24" stroke="#222" stroke-width="20" stroke-linejoin="round"/>
+  <!-- Capa 4: la franja negra horizontal del medio. -->
+  <rect x="60" y="246" width="392" height="20" fill="#222"/>
+  <!-- Capa 5: el botón central, un círculo blanco con borde oscuro grueso... -->
+  <circle cx="256" cy="256" r="66" fill="#fff" stroke="#222" stroke-width="20"/>
+  <!-- ...y dentro de él, un circulito blanco más chico con borde delgado. -->
+  <circle cx="256" cy="256" r="26" fill="#fff" stroke="#222" stroke-width="10"/>
+</svg>

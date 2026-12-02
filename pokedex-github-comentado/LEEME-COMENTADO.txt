@@ -1,0 +1,32 @@
+POKEDEX GITHUB - VERSION COMENTADA
+==================================
+
+Esta carpeta es el proyecto "pokedex-github" tal cual, pero con comentarios en
+lenguaje informal que explican el codigo parte por parte.
+
+QUE SE COMENTO
+  - Paginas:      index.html, pokemon.html, comparar.html
+  - Estilos:      css/styles.css (partes numeradas del 1 al 13)
+  - JavaScript:   los 13 archivos de js/ y sw.js
+  - Python:       iniciar.py, tests/validar_datos.py, tools/completar_datos.py,
+                  tools/generar_musica.py
+  - Otros:        icons/icon.svg, .github/workflows/validar.yml, .gitignore
+
+QUE NO SE PUDO COMENTAR (y por que)
+  - data/pokemon.json, data/evoluciones.json y manifest.webmanifest: el formato
+    JSON no permite comentarios. Se explican en el documento de Word.
+  - audio/musica-pokemon.mp3, README.md y LICENSE: no son codigo, se dejaron igual.
+
+EL CODIGO NO SE TOCO
+  Solo se agregaron comentarios. Se verifico comparando la estructura interna del
+  codigo (JS y Python) y el texto sin comentarios (CSS y HTML) contra el original,
+  y la prueba del proyecto responde "Todo correcto".
+
+COMO USARLA
+  1) Abre una terminal dentro de esta carpeta.
+  2) Ejecuta:   python iniciar.py      (se abre el navegador solo)
+  3) Para comprobar los datos:   python tests/validar_datos.py
+
+AVISO
+  Si ejecutas tools/completar_datos.py, el archivo js/datos.js se reescribe
+  completo y pierde sus comentarios (el resto no se toca).

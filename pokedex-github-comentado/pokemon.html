@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <!--
+     ============================================================
+     ARCHIVO: pokemon.html  ->  la ficha de CUALQUIER Pokémon (pokemon.html?id=pikachu)
+
+     Reemplaza a las 40 páginas sueltas de la versión vieja (bulbasaur.html, pikachu.html...). Es una sola plantilla
+     casi vacía y detalle.js la llena según el id que venga en la dirección. El head es igual al de index.html.
+     ============================================================
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ed1c24">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Orbitron:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Pokémon - Pokédex</title>
+  <meta name="description" content="Ficha de un Pokémon de la Pokédex.">
+</head>
+<!-- Mismos scripts de base que index.html, más api.js (conexión con PokeAPI) y tipos.js (tabla de debilidades). -->
+<body>
+
+  <!--
+     Los scripts van en un orden MUY importante, porque cada uno usa cosas de los anteriores:
+       datos.js (la lista de Pokémon) > regiones.js > idioma.js (textos, función t) > favoritos.js > iconos.js > cabecera.js
+     Si cambias el orden, el navegador te va a gritar que algo 'is not defined'.
+  -->
+  <script src="js/datos.js"></script>
+  <script src="js/regiones.js"></script>
+  <script src="js/idioma.js"></script>
+  <script src="js/favoritos.js"></script>
+  <script src="js/iconos.js"></script>
+  <script src="js/cabecera.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/tipos.js"></script>
+
+  <!-- Aquí se dibuja la ficha completa. Empieza vacía: detalle.js agrega la foto, la tabla de datos y las secciones. -->
+  <main class="detalle" id="detalle"></main>
+
+  <noscript><p style="text-align:center;padding:30px">Esta Pokédex necesita JavaScript para mostrar los Pokémon.</p></noscript>
+
+  <!-- Al final: efectos, el código de la ficha y la música (en ese orden). -->
+  <script src="js/efectos.js"></script>
+  <script src="js/detalle.js"></script>
+  <script src="js/musica.js"></script>
+
+</body>
+</html>
